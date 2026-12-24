@@ -2,7 +2,7 @@ apply plugin: 'com.android.application'
 
 android {
     compileSdkVersion 10
-    buildToolsVersion '25.0.2'
+    buildToolsVersion '28.0.3'
 
     defaultConfig {
         applicationId 'com.custom.squarefinder'
@@ -31,6 +31,6 @@ android {
 }
 
 dependencies {
-    compile 'com.github.ma1co.OpenMemories-Framework:framework:-SNAPSHOT'
-    provided 'com.github.ma1co.OpenMemories-Framework:stubs:-SNAPSHOT'
+    implementation 'com.github.ma1co.OpenMemories-Framework:framework:-SNAPSHOT'
+    compileOnly 'com.github.ma1co.OpenMemories-Framework:stubs:-SNAPSHOT'
 }
