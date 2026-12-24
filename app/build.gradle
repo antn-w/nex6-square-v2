@@ -1,0 +1,36 @@
+apply plugin: 'com.android.application'
+
+android {
+    compileSdkVersion 10
+    buildToolsVersion '25.0.2'
+
+    defaultConfig {
+        applicationId 'com.custom.squarefinder'
+        minSdkVersion 10
+        targetSdkVersion 10
+        versionCode 1
+        versionName '1.0'
+    }
+
+    signingConfigs {
+        debug {
+            v1SigningEnabled true
+        }
+    }
+
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_7
+        targetCompatibility JavaVersion.VERSION_1_7
+    }
+}
+
+dependencies {
+    compile 'com.github.ma1co.OpenMemories-Framework:framework:-SNAPSHOT'
+    provided 'com.github.ma1co.OpenMemories-Framework:stubs:-SNAPSHOT'
+}

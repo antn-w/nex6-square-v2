@@ -1,0 +1,33 @@
+name: Build Android APK
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '8'
+      - uses: android-actions/setup-android@v3
+      - name: Install Android SDK 10 and build tools
+        run: sdkmanager --include_obsolete "platforms;android-10" "build-tools;25.0.2"
+      - name: Build debug APK
+        run: ./gradlew --no-daemon assembleDebug
+      - name: Verify binary launcher icons
+        run: |
+          APK=app/build/outputs/apk/app-debug.apk
+          unzip -l "$APK" | awk '{print $4}' | grep -Fxq 'res/drawable-mdpi/ic_launcher.png'
+          unzip -l "$APK" | awk '{print $4}' | grep -Fxq 'res/drawable-hdpi/ic_launcher.png'
+          if unzip -l "$APK" | awk '{print $4}' | grep -Eq '(^|/)ic_launcher\.xml$'; then
+            echo 'Unexpected XML launcher icon found in APK'
+            exit 1
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app-debug
+          path: app/build/outputs/apk/app-debug.apk
