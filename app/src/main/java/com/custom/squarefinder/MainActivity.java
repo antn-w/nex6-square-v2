@@ -114,6 +114,30 @@ public class MainActivity extends BaseActivity implements SurfaceHolder.Callback
     }
 
     @Override
+    protected boolean onUpperDialChanged(int value) {
+        if (camera != null) {
+            if (value > 0) {
+                camera.incrementShutterSpeed();
+            } else {
+                camera.decrementShutterSpeed();
+            }
+        }
+        return true;
+    }
+
+    @Override
+    protected boolean onLowerDialChanged(int value) {
+        if (camera != null) {
+            if (value > 0) {
+                camera.incrementAperture();
+            } else {
+                camera.decrementAperture();
+            }
+        }
+        return true;
+    }
+
+    @Override
     protected boolean onMenuKeyDown() {
         finish();
         return true;
