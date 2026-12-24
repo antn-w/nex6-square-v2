@@ -27,9 +27,8 @@ jobs:
       - name: Verify binary launcher icons
         run: |
           APK=app/build/outputs/apk/debug/app-debug.apk
-          unzip -l "$APK" | grep 'ic_launcher'
-          unzip -l "$APK" | awk '{print $4}' | grep -Fxq 'res/drawable-mdpi/ic_launcher.png'
-          unzip -l "$APK" | awk '{print $4}' | grep -Fxq 'res/drawable-hdpi/ic_launcher.png'
+          unzip -l "$APK" | awk '{print $4}' | grep -Eq '^res/drawable-mdpi(-v4)?/ic_launcher\.png$'
+          unzip -l "$APK" | awk '{print $4}' | grep -Eq '^res/drawable-hdpi(-v4)?/ic_launcher\.png$'
           if unzip -l "$APK" | awk '{print $4}' | grep -Eq '(^|/)ic_launcher\.xml$'; then
             echo 'Unexpected XML launcher icon found in APK'
             exit 1
