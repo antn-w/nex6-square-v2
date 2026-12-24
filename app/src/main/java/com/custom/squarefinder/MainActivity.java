@@ -1,8 +1,5 @@
 package com.custom.squarefinder;
 
-import android.graphics.Color;
-import android.graphics.PixelFormat;
-import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.SurfaceHolder;
@@ -22,15 +19,10 @@ public class MainActivity extends BaseActivity implements SurfaceHolder.Callback
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        getWindow().setFormat(PixelFormat.TRANSPARENT);
-        getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
 
         FrameLayout root = new FrameLayout(this);
-        root.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
 
         SurfaceView surfaceView = new SurfaceView(this);
-        surfaceView.setZOrderOnTop(false);
-        surfaceView.setZOrderMediaOverlay(false);
         surfaceHolder = surfaceView.getHolder();
         surfaceHolder.setType(SurfaceHolder.SURFACE_TYPE_PUSH_BUFFERS);
         root.addView(surfaceView, new FrameLayout.LayoutParams(
