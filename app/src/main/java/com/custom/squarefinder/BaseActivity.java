@@ -50,6 +50,14 @@ public class BaseActivity extends Activity {
                 return onFocusKeyDown();
             case ScalarInput.ISV_KEY_S2:
                 return onShutterKeyDown();
+            case ScalarInput.ISV_DIAL_1_CLOCKWISE:
+                return onUpperDialChanged(1);
+            case ScalarInput.ISV_DIAL_1_COUNTERCLOCKWISE:
+                return onUpperDialChanged(-1);
+            case ScalarInput.ISV_DIAL_2_CLOCKWISE:
+                return onLowerDialChanged(1);
+            case ScalarInput.ISV_DIAL_2_COUNTERCLOCKWISE:
+                return onLowerDialChanged(-1);
             default:
                 return super.onKeyDown(keyCode, event);
         }
@@ -94,6 +102,14 @@ public class BaseActivity extends Activity {
     }
 
     protected boolean onShutterKeyUp() {
+        return false;
+    }
+
+    protected boolean onUpperDialChanged(int value) {
+        return false;
+    }
+
+    protected boolean onLowerDialChanged(int value) {
         return false;
     }
 }
