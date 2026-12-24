@@ -20,9 +20,10 @@ public class AspectOverlayView extends View {
         super.onDraw(canvas);
         int width = getWidth();
         int height = getHeight();
-        int squareSide = Math.min(width, height);
-        int left = (width - squareSide) / 2;
-        int right = left + squareSide;
+
+        int squareWidth = (width * 2) / 3;
+        int left = (width - squareWidth) / 2;
+        int right = left + squareWidth;
 
         if (left > 0) {
             canvas.drawRect(0, 0, left, height, paint);
